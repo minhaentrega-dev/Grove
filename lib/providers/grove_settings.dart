@@ -44,7 +44,9 @@ class GroveSettings extends ChangeNotifier {
 
     final savedLayout = _prefs!.getInt('layout_mode') ?? 0;
     _onboardingDone = _prefs!.getBool('onboarding_done') ?? false;
-    _biometricUnlock = _prefs!.getBool('biometric_unlock') ?? false;
+    // Privacy by default: lock on unless the user turned it off.
+    // The gate bypasses itself when the device has no lock/biometrics.
+    _biometricUnlock = _prefs!.getBool('biometric_unlock') ?? true;
     _milestoneNotifications =
         _prefs!.getBool('milestone_notifications') ?? false;
     _dailyReminder = _prefs!.getBool('daily_reminder') ?? false;

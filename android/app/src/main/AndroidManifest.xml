@@ -8,6 +8,14 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
+    <!-- Only this app (same signature) may trigger widget actions.
+         Blocks other apps from spoofing widget broadcasts, e.g. toggling
+         a check-in by guessing a widget id. -->
+    <permission
+        android:name="com.resurrect.grove.permission.WIDGET_ACTION"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.resurrect.grove.permission.WIDGET_ACTION" />
+
     <!-- Required for exact alarm scheduling -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <!-- Fallback for Android 13+ if SCHEDULE_EXACT_ALARM is denied -->
@@ -16,7 +24,10 @@
     <application
         android:label="Grove"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon">
+        android:icon="@mipmap/launcher_icon"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -68,7 +79,8 @@
         <!-- ── Grove Calendar Widget ──────────────────────────────────── -->
         <receiver
             android:name=".CalendarWidgetProvider"
-            android:exported="true">
+            android:exported="true"
+            android:permission="com.resurrect.grove.permission.WIDGET_ACTION">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.resurrect.grove.ACTION_CAL_PREV" />
@@ -83,7 +95,8 @@
         <!-- ── Grove Tree Widget ──────────────────────────────────────── -->
         <receiver
             android:name=".TreeWidgetProvider"
-            android:exported="true">
+            android:exported="true"
+            android:permission="com.resurrect.grove.permission.WIDGET_ACTION">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.resurrect.grove.ACTION_TREE_PICK_HABIT" />
@@ -96,7 +109,8 @@
         <!-- ── Grove Check-In Widget (1x1) ──────────────────────────── -->
         <receiver
             android:name=".CheckInWidgetProvider"
-            android:exported="true">
+            android:exported="true"
+            android:permission="com.resurrect.grove.permission.WIDGET_ACTION">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.resurrect.grove.ACTION_CHECKIN_TOGGLE" />

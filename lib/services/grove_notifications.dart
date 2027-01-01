@@ -83,9 +83,7 @@ class GroveNotifications {
         await _fireNotification(habit);
         _notified.add(key);
       } catch (e) {
-        debugPrint(
-          'Grove: milestone notification failed for ${habit.name}: $e',
-        );
+        debugPrint('Grove: milestone notification failed: $e');
       }
     }
     await _prefs?.setStringList(_prefsKey, _notified.toList());
@@ -110,6 +108,8 @@ class GroveNotifications {
         importance: Importance.high,
         priority: Priority.high,
         icon: '@drawable/ic_grove_notif',
+        // Never show habit name/stage on the lock screen.
+        visibility: NotificationVisibility.secret,
       ),
       iOS: DarwinNotificationDetails(
         presentAlert: true,
@@ -124,8 +124,6 @@ class GroveNotifications {
       body: body,
       notificationDetails: details,
     );
-
-    debugPrint('Grove milestone: [${habit.name}] reached ${habit.stage.name}');
   }
 
   Future<Locale> _resolveLocale() async {
@@ -198,6 +196,8 @@ class GroveNotifications {
           importance: Importance.high,
           priority: Priority.high,
           icon: '@drawable/ic_grove_notif',
+          // Never show habit name/stage on the lock screen.
+          visibility: NotificationVisibility.secret,
         ),
         iOS: DarwinNotificationDetails(
           presentAlert: true,

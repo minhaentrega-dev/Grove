@@ -8,10 +8,10 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
-import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -21,7 +21,6 @@ import org.json.JSONObject
 class HabitPickerActivity : Activity() {
 
     companion object {
-        private const val TAG           = "GroveHabitPicker"
         private const val FLUTTER_PREFS = "FlutterSharedPreferences"
         private const val KEY_HABITS    = "flutter.grove_v2_ids"
         private const val LIST_PREFIX   = "VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxpc3Qu"
@@ -36,6 +35,11 @@ class HabitPickerActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Habit names are shown here: block screenshots / recents preview.
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_SECURE,
+            WindowManager.LayoutParams.FLAG_SECURE
+        )
 
         widgetId = intent?.extras?.getInt(
             AppWidgetManager.EXTRA_APPWIDGET_ID,
@@ -57,25 +61,10 @@ class HabitPickerActivity : Activity() {
 
         val prefs = getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE)
 
-        Log.d(TAG, "=== FlutterSharedPreferences dump ===")
-        val allKeys = prefs.all
-        Log.d(TAG, "Total keys: ${allKeys.size}")
-        allKeys.forEach { (k, v) ->
-            val preview = when (v) {
-                is String -> if (v.length > 120) v.take(120) + "..." else v
-                is Set<*> -> "StringSet(${v.size}): ${v.take(3)}..."
-                else      -> v.toString()
-            }
-            Log.d(TAG, "  KEY='$k'  TYPE=${v?.javaClass?.simpleName}  VAL=$preview")
-        }
-        Log.d(TAG, "=== end dump ===")
-
         val habitIds = loadHabitIds(prefs)
-        Log.d(TAG, "Loaded ${habitIds.size} habit IDs: $habitIds")
 
         val allHabits = habitIds.mapNotNull { id ->
             val obj = loadHabit(prefs, id)
-            Log.d(TAG, "  habit '$id' -> ${if (obj != null) obj.optString("name", "?") else "NOT FOUND"}")
             if (obj == null) return@mapNotNull null
                 Triple(id, obj.optString("name", id), obj.optInt("mode", 0))
         }
@@ -204,19 +193,15 @@ class HabitPickerActivity : Activity() {
         try {
             val set = prefs.getStringSet(KEY_HABITS, null)
             if (!set.isNullOrEmpty()) {
-                Log.d(TAG, "loadHabitIds: found StringSet with ${set.size} items")
                 return set.toList()
             }
         } catch (e: ClassCastException) {
-            Log.d(TAG, "loadHabitIds: not a StringSet, trying String")
         }
 
         val raw = prefs.getString(KEY_HABITS, null)
         if (raw == null) {
-            Log.d(TAG, "loadHabitIds: key not found")
             return emptyList()
         }
-        Log.d(TAG, "loadHabitIds: raw value (first 200): ${raw.take(200)}")
 
         if (raw.startsWith(LIST_PREFIX)) {
             val bang = raw.indexOf('!')
@@ -232,10 +217,8 @@ class HabitPickerActivity : Activity() {
         return try {
             val arr   = JSONArray(raw)
             val items = (0 until arr.length()).map { arr.getString(it) }
-            Log.d(TAG, "loadHabitIds: decoded JSON array: $items")
             items
         } catch (e: Exception) {
-            Log.e(TAG, "loadHabitIds: all formats failed. raw=$raw", e)
             emptyList()
         }
     }

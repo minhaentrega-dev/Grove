@@ -14,6 +14,7 @@ import 'package:grove/models/grove_models.dart';
 import 'package:grove/painters/fractal_tree_painter.dart';
 import 'package:grove/providers/grove_model.dart';
 import 'package:grove/providers/grove_settings.dart';
+import 'package:grove/services/grove_backup_crypto.dart';
 import 'package:grove/services/grove_biometrics.dart';
 import 'package:grove/theme/grove_theme.dart';
 import 'package:grove/theme/motion.dart';
@@ -1181,12 +1182,89 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
     );
   }
 
+  /// Asks for a backup password.
+  /// Export mode: returns null = cancel, '' = export without password,
+  /// otherwise the password. Import mode: null = cancel, else password.
+  /// TODO(l10n): strings hardcoded in PT for this fork.
+  Future<String?> _askBackupPassword(
+    BuildContext ctx, {
+    required bool isExport,
+  }) async {
+    final controller = TextEditingController();
+    final result = await showDialog<String>(
+      context: ctx,
+      builder: (dialogCtx) {
+        return StatefulBuilder(
+          builder: (dialogCtx, setDialogState) {
+            final password = controller.text;
+            final canConfirm =
+                isExport ? password.length >= 8 : password.isNotEmpty;
+            return AlertDialog(
+              title: Text(
+                isExport ? 'Senha do backup' : 'Backup criptografado',
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    isExport
+                        ? 'O backup tem nomes, recaídas e notas. '
+                            'Com senha, só quem sabe a senha consegue ler '
+                            'o arquivo. Sem a senha, não há como recuperar.'
+                        : 'Este backup foi criptografado. '
+                            'Digite a senha para restaurar.',
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: controller,
+                    obscureText: true,
+                    autofocus: true,
+                    onChanged: (_) => setDialogState(() {}),
+                    decoration: InputDecoration(
+                      labelText: 'Senha',
+                      helperText: isExport ? 'Mínimo de 8 caracteres' : null,
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogCtx),
+                  child: const Text('Cancelar'),
+                ),
+                if (isExport)
+                  TextButton(
+                    onPressed: () => Navigator.pop(dialogCtx, ''),
+                    child: const Text('Sem senha'),
+                  ),
+                FilledButton(
+                  onPressed: canConfirm
+                      ? () => Navigator.pop(dialogCtx, password)
+                      : null,
+                  child: Text(isExport ? 'Criptografar' : 'Descriptografar'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+    controller.dispose();
+    return result;
+  }
+
   Future<void> _showExportSheet(
     BuildContext ctx,
     GroveModel model,
     GroveSettings settings,
   ) async {
-    final json = model.exportJson();
+    final plainJson = model.exportJson();
+    final password = await _askBackupPassword(ctx, isExport: true);
+    if (password == null || !ctx.mounted) return;
+    final json = password.isEmpty
+        ? plainJson
+        : GroveBackupCrypto.encryptBackup(plainJson, password);
     final theme = settings.theme;
     final l10n = AppLocalizations.of(ctx);
     final fileName =
@@ -1276,6 +1354,24 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
         ),
       );
       return;
+    }
+
+    if (GroveBackupCrypto.isEncryptedBackup(raw)) {
+      if (!ctx.mounted) return;
+      final password = await _askBackupPassword(ctx, isExport: false);
+      if (password == null || !ctx.mounted) return;
+      final decrypted = GroveBackupCrypto.decryptBackup(raw, password);
+      if (decrypted == null) {
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(l10n.invalidBackup),
+            backgroundColor: GroveTheme.clayRed,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        return;
+      }
+      raw = decrypted;
     }
 
     if (model.habits.isNotEmpty) {

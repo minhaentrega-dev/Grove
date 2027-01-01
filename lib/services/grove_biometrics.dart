@@ -16,6 +16,17 @@ class GroveBiometrics {
     }
   }
 
+  /// True when the device has any lock (biometric or PIN/pattern).
+  /// When false there is nothing to authenticate against, so the
+  /// app gate must let the user in instead of locking them out.
+  Future<bool> get isDeviceSupported async {
+    try {
+      return await _auth.isDeviceSupported();
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<bool> authenticate() async {
     try {
       return await _auth.authenticate(localizedReason: 'Unlock your Grove');
