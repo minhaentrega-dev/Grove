@@ -17,10 +17,10 @@ import 'package:encrypt/encrypt.dart' as enc;
 ///   "groveEncryptedBackup": 1,
 ///   "kdf": "sha256-iterated",
 ///   "iterations": 210000,
-///   "salt": "<base64 16 bytes>",
-///   "iv": "<base64 16 bytes>",
-///   "mac": "<base64 HMAC-SHA256>",
-///   "data": "<base64 ciphertext>"
+///   "salt": "base64-16-bytes",
+///   "iv": "base64-16-bytes",
+///   "mac": "base64-hmac",
+///   "data": "base64-ciphertext"
 /// }
 class GroveBackupCrypto {
   GroveBackupCrypto._();
@@ -67,8 +67,7 @@ class GroveBackupCrypto {
   static String? decryptBackup(String raw, String password) {
     try {
       final decoded = jsonDecode(raw);
-      if (decoded is! Map<String, dynamic> ||
-          !decoded.containsKey(_marker)) {
+      if (decoded is! Map<String, dynamic> || !decoded.containsKey(_marker)) {
         return null;
       }
       final iterations = decoded['iterations'] as int? ?? _iterations;

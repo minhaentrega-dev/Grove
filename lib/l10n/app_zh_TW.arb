@@ -225,5 +225,14 @@
       }
     }
   },
-  "daySingularCaps": "天"
+  "daySingularCaps": "天",
+  "backupPasswordTitle": "Backup password",
+  "backupEncryptedTitle": "Encrypted backup",
+  "backupPasswordBody": "The backup contains names, relapses and notes. With a password, only whoever knows it can read the file. Without the password, there is no recovery.",
+  "backupEncryptedBody": "This backup is encrypted. Enter the password to restore it.",
+  "backupPasswordLabel": "Password",
+  "backupPasswordHelper": "At least 8 characters",
+  "backupNoPassword": "No password",
+  "backupEncrypt": "Encrypt",
+  "backupDecrypt": "Decrypt"
 }

@@ -316,5 +316,14 @@
       }
     }
   },
-  "daySingularCaps": "DIA"
+  "daySingularCaps": "DIA",
+  "backupPasswordTitle": "Senha do backup",
+  "backupEncryptedTitle": "Backup criptografado",
+  "backupPasswordBody": "O backup tem nomes, recaídas e notas. Com senha, só quem sabe a senha consegue ler o arquivo. Sem a senha, não há como recuperar.",
+  "backupEncryptedBody": "Este backup foi criptografado. Digite a senha para restaurar.",
+  "backupPasswordLabel": "Senha",
+  "backupPasswordHelper": "Mínimo de 8 caracteres",
+  "backupNoPassword": "Sem senha",
+  "backupEncrypt": "Criptografar",
+  "backupDecrypt": "Descriptografar"
 }

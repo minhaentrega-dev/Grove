@@ -27,9 +27,9 @@ class GroveBiometrics {
     }
   }
 
-  Future<bool> authenticate() async {
+  Future<bool> authenticate({String reason = 'Unlock Grove'}) async {
     try {
-      return await _auth.authenticate(localizedReason: 'Unlock your Grove');
+      return await _auth.authenticate(localizedReason: reason);
     } catch (_) {
       return false;
     }

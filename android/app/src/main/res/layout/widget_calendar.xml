@@ -34,7 +34,7 @@
             android:layout_height="match_parent"
             android:layout_centerInParent="true"
             android:gravity="center"
-            android:text="May 2026"
+            android:text="@string/widget_month_placeholder"
             android:textColor="#FFE0EBE0"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -57,7 +57,7 @@
             android:layout_width="match_parent"
             android:layout_height="20dp"
             android:gravity="center"
-            android:text="Tap to pick habit"
+            android:text="@string/widget_tap_pick_habit"
             android:textColor="#FF8AA88C"
             android:textSize="10sp"
             android:ellipsize="end"
@@ -70,13 +70,13 @@
             android:layout_width="match_parent"
             android:layout_height="16dp"
             android:orientation="horizontal">
-            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
-            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="T" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
-            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="W" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
-            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="T" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
-            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="F" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
-            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="S" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
-            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="S" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_mon" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_tue" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_wed" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_thu" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_fri" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_sat" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_sun" android:textColor="#FF4A5E4C" android:textSize="9sp"/>
         </LinearLayout>
 
         <!-- ── Week rows (6 rows × 7 cells = 42 ids) ── -->

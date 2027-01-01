@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 /// Encrypts habit JSON at rest via the Android Keystore
 /// (see GroveCrypto.kt). Stored values look like
-/// "v3:<base64 iv>:<base64 ciphertext>".
+/// "v3:base64-iv:base64-ciphertext".
 ///
 /// Web has no Keystore, so values stay plaintext there — the web build
 /// is a demo; sensitive use should be the Android app.
