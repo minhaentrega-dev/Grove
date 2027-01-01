@@ -170,6 +170,9 @@ class GroveModel extends ChangeNotifier with WidgetsBindingObserver {
     required String name,
     required Color color,
     HabitMode mode = HabitMode.abstain,
+    double dailyCost = 0,
+    int goalDays = 0,
+    String motivation = '',
   }) {
     final now = DateTime.now();
     _habits.add(
@@ -180,8 +183,48 @@ class GroveModel extends ChangeNotifier with WidgetsBindingObserver {
         startDate: now,
         lastReset: now,
         mode: mode,
+        dailyCost: dailyCost,
+        goalDays: goalDays,
+        motivation: motivation,
       ),
     );
+    _persist();
+    notifyListeners();
+  }
+
+  void updateHabitDetails(
+    String habitId, {
+    double? dailyCost,
+    int? goalDays,
+    String? motivation,
+    String? emergencyName,
+    String? emergencyPhone,
+  }) {
+    final i = _habits.indexWhere((h) => h.id == habitId);
+    if (i == -1) return;
+    _habits[i] = _habits[i].copyWith(
+      dailyCost: dailyCost,
+      goalDays: goalDays,
+      motivation: motivation,
+      emergencyName: emergencyName,
+      emergencyPhone: emergencyPhone,
+    );
+    _persist();
+    notifyListeners();
+  }
+
+  void setMood(String habitId, int mood, {DateTime? date}) {
+    final i = _habits.indexWhere((h) => h.id == habitId);
+    if (i == -1) return;
+    final d = date ?? DateTime.now();
+    final day = DateTime(d.year, d.month, d.day);
+    final updated = Map<DateTime, int>.of(_habits[i].moodByDay);
+    if (mood <= 0) {
+      updated.remove(day);
+    } else {
+      updated[day] = mood.clamp(1, 5);
+    }
+    _habits[i] = _habits[i].copyWith(moodByDay: updated);
     _persist();
     notifyListeners();
   }

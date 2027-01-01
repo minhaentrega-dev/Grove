@@ -726,6 +726,122 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupDecrypt => 'Decrypt';
+
+  @override
+  String get panicButton => 'I\'m craving';
+
+  @override
+  String get panicTitle => 'Hold on. This will pass.';
+
+  @override
+  String get panicBody =>
+      'Cravings peak and fade in about 10 minutes. Stay here, breathe, and let it pass.';
+
+  @override
+  String get panicBreatheIn => 'Breathe in';
+
+  @override
+  String get panicBreatheOut => 'Breathe out';
+
+  @override
+  String get panicYourWhy => 'Your why';
+
+  @override
+  String panicStreak(int days) {
+    return '$days days protected';
+  }
+
+  @override
+  String panicCallContact(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get panicCallCvv => 'CVV 188 (free, 24h)';
+
+  @override
+  String get panicHoldToExit => 'Hold to exit early';
+
+  @override
+  String get panicDoneTitle => 'You did it.';
+
+  @override
+  String get panicDoneBody =>
+      'The craving passed and your tree is still standing.';
+
+  @override
+  String get panicMinutes => 'Lock for';
+
+  @override
+  String get panicLockNote =>
+      'The phone stays pinned to this screen until the timer ends.';
+
+  @override
+  String get dailyCost => 'Cost per day';
+
+  @override
+  String get dailyCostHint => 'e.g. 25.00';
+
+  @override
+  String get goalDays => 'Goal (days)';
+
+  @override
+  String get goalDaysHint => 'e.g. 90';
+
+  @override
+  String get motivation => 'Your why';
+
+  @override
+  String get motivationHint => 'Why are you doing this?';
+
+  @override
+  String get emergencyName => 'Emergency contact name';
+
+  @override
+  String get emergencyPhone => 'Emergency contact phone';
+
+  @override
+  String get editDetails => 'Edit details';
+
+  @override
+  String get moneySaved => 'Money saved';
+
+  @override
+  String goalProgress(int days, int goal) {
+    return 'Goal: $days of $goal days';
+  }
+
+  @override
+  String get goalReached => 'Goal reached!';
+
+  @override
+  String get cleanRatio => 'Clean days';
+
+  @override
+  String get bestStreak => 'Best streak';
+
+  @override
+  String get moodToday => 'How are you today?';
+
+  @override
+  String get moodChart => 'Mood (last 14 days)';
+
+  @override
+  String get yearHeatmap => 'Your year';
+
+  @override
+  String relapsePattern(String weekday, int hour) {
+    return 'Relapses happen most on $weekday around ${hour}h';
+  }
+
+  @override
+  String get statsTitle => 'Your numbers';
+
+  @override
+  String get quoteOfDay => 'Quote of the day';
+
+  @override
+  String get optionalDetails => 'Optional: money, goal and your why';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1450,4 +1566,120 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get backupDecrypt => 'Decrypt';
+
+  @override
+  String get panicButton => 'I\'m craving';
+
+  @override
+  String get panicTitle => 'Hold on. This will pass.';
+
+  @override
+  String get panicBody =>
+      'Cravings peak and fade in about 10 minutes. Stay here, breathe, and let it pass.';
+
+  @override
+  String get panicBreatheIn => 'Breathe in';
+
+  @override
+  String get panicBreatheOut => 'Breathe out';
+
+  @override
+  String get panicYourWhy => 'Your why';
+
+  @override
+  String panicStreak(int days) {
+    return '$days days protected';
+  }
+
+  @override
+  String panicCallContact(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get panicCallCvv => 'CVV 188 (free, 24h)';
+
+  @override
+  String get panicHoldToExit => 'Hold to exit early';
+
+  @override
+  String get panicDoneTitle => 'You did it.';
+
+  @override
+  String get panicDoneBody =>
+      'The craving passed and your tree is still standing.';
+
+  @override
+  String get panicMinutes => 'Lock for';
+
+  @override
+  String get panicLockNote =>
+      'The phone stays pinned to this screen until the timer ends.';
+
+  @override
+  String get dailyCost => 'Cost per day';
+
+  @override
+  String get dailyCostHint => 'e.g. 25.00';
+
+  @override
+  String get goalDays => 'Goal (days)';
+
+  @override
+  String get goalDaysHint => 'e.g. 90';
+
+  @override
+  String get motivation => 'Your why';
+
+  @override
+  String get motivationHint => 'Why are you doing this?';
+
+  @override
+  String get emergencyName => 'Emergency contact name';
+
+  @override
+  String get emergencyPhone => 'Emergency contact phone';
+
+  @override
+  String get editDetails => 'Edit details';
+
+  @override
+  String get moneySaved => 'Money saved';
+
+  @override
+  String goalProgress(int days, int goal) {
+    return 'Goal: $days of $goal days';
+  }
+
+  @override
+  String get goalReached => 'Goal reached!';
+
+  @override
+  String get cleanRatio => 'Clean days';
+
+  @override
+  String get bestStreak => 'Best streak';
+
+  @override
+  String get moodToday => 'How are you today?';
+
+  @override
+  String get moodChart => 'Mood (last 14 days)';
+
+  @override
+  String get yearHeatmap => 'Your year';
+
+  @override
+  String relapsePattern(String weekday, int hour) {
+    return 'Relapses happen most on $weekday around ${hour}h';
+  }
+
+  @override
+  String get statsTitle => 'Your numbers';
+
+  @override
+  String get quoteOfDay => 'Quote of the day';
+
+  @override
+  String get optionalDetails => 'Optional: money, goal and your why';
 }

@@ -1470,6 +1470,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Decrypt'**
   String get backupDecrypt;
+
+  /// No description provided for @panicButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m craving'**
+  String get panicButton;
+
+  /// No description provided for @panicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold on. This will pass.'**
+  String get panicTitle;
+
+  /// No description provided for @panicBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings peak and fade in about 10 minutes. Stay here, breathe, and let it pass.'**
+  String get panicBody;
+
+  /// No description provided for @panicBreatheIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in'**
+  String get panicBreatheIn;
+
+  /// No description provided for @panicBreatheOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out'**
+  String get panicBreatheOut;
+
+  /// No description provided for @panicYourWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your why'**
+  String get panicYourWhy;
+
+  /// No description provided for @panicStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days protected'**
+  String panicStreak(int days);
+
+  /// No description provided for @panicCallContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String panicCallContact(String name);
+
+  /// No description provided for @panicCallCvv.
+  ///
+  /// In en, this message translates to:
+  /// **'CVV 188 (free, 24h)'**
+  String get panicCallCvv;
+
+  /// No description provided for @panicHoldToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to exit early'**
+  String get panicHoldToExit;
+
+  /// No description provided for @panicDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You did it.'**
+  String get panicDoneTitle;
+
+  /// No description provided for @panicDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The craving passed and your tree is still standing.'**
+  String get panicDoneBody;
+
+  /// No description provided for @panicMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock for'**
+  String get panicMinutes;
+
+  /// No description provided for @panicLockNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone stays pinned to this screen until the timer ends.'**
+  String get panicLockNote;
+
+  /// No description provided for @dailyCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per day'**
+  String get dailyCost;
+
+  /// No description provided for @dailyCostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 25.00'**
+  String get dailyCostHint;
+
+  /// No description provided for @goalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal (days)'**
+  String get goalDays;
+
+  /// No description provided for @goalDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 90'**
+  String get goalDaysHint;
+
+  /// No description provided for @motivation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your why'**
+  String get motivation;
+
+  /// No description provided for @motivationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you doing this?'**
+  String get motivationHint;
+
+  /// No description provided for @emergencyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contact name'**
+  String get emergencyName;
+
+  /// No description provided for @emergencyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contact phone'**
+  String get emergencyPhone;
+
+  /// No description provided for @editDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get editDetails;
+
+  /// No description provided for @moneySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Money saved'**
+  String get moneySaved;
+
+  /// No description provided for @goalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {days} of {goal} days'**
+  String goalProgress(int days, int goal);
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached!'**
+  String get goalReached;
+
+  /// No description provided for @cleanRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean days'**
+  String get cleanRatio;
+
+  /// No description provided for @bestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Best streak'**
+  String get bestStreak;
+
+  /// No description provided for @moodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you today?'**
+  String get moodToday;
+
+  /// No description provided for @moodChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood (last 14 days)'**
+  String get moodChart;
+
+  /// No description provided for @yearHeatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Your year'**
+  String get yearHeatmap;
+
+  /// No description provided for @relapsePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Relapses happen most on {weekday} around {hour}h'**
+  String relapsePattern(String weekday, int hour);
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your numbers'**
+  String get statsTitle;
+
+  /// No description provided for @quoteOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote of the day'**
+  String get quoteOfDay;
+
+  /// No description provided for @optionalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: money, goal and your why'**
+  String get optionalDetails;
 }
 
 class _AppLocalizationsDelegate

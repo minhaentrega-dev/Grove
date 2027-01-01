@@ -748,4 +748,119 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupDecrypt => 'Descriptografar';
+
+  @override
+  String get panicButton => 'Tô com vontade';
+
+  @override
+  String get panicTitle => 'Segura. Isso vai passar.';
+
+  @override
+  String get panicBody =>
+      'A vontade atinge o pico e some em uns 10 minutos. Fica aqui, respira e deixa passar.';
+
+  @override
+  String get panicBreatheIn => 'Inspira';
+
+  @override
+  String get panicBreatheOut => 'Expira';
+
+  @override
+  String get panicYourWhy => 'Teu motivo';
+
+  @override
+  String panicStreak(int days) {
+    return '$days dias protegidos';
+  }
+
+  @override
+  String panicCallContact(String name) {
+    return 'Ligar pra $name';
+  }
+
+  @override
+  String get panicCallCvv => 'CVV 188 (grátis, 24h)';
+
+  @override
+  String get panicHoldToExit => 'Segure pra sair antes';
+
+  @override
+  String get panicDoneTitle => 'Tu conseguiu.';
+
+  @override
+  String get panicDoneBody => 'A vontade passou e tua árvore continua de pé.';
+
+  @override
+  String get panicMinutes => 'Travar por';
+
+  @override
+  String get panicLockNote =>
+      'O celular fica preso nesta tela até o contador acabar.';
+
+  @override
+  String get dailyCost => 'Custo por dia (R\$)';
+
+  @override
+  String get dailyCostHint => 'ex.: 25,00';
+
+  @override
+  String get goalDays => 'Meta (dias)';
+
+  @override
+  String get goalDaysHint => 'ex.: 90';
+
+  @override
+  String get motivation => 'Teu motivo';
+
+  @override
+  String get motivationHint => 'Por que tu tá fazendo isso?';
+
+  @override
+  String get emergencyName => 'Nome do contato de emergência';
+
+  @override
+  String get emergencyPhone => 'Telefone do contato de emergência';
+
+  @override
+  String get editDetails => 'Editar detalhes';
+
+  @override
+  String get moneySaved => 'Dinheiro economizado';
+
+  @override
+  String goalProgress(int days, int goal) {
+    return 'Meta: $days de $goal dias';
+  }
+
+  @override
+  String get goalReached => 'Meta alcançada!';
+
+  @override
+  String get cleanRatio => 'Dias limpos';
+
+  @override
+  String get bestStreak => 'Melhor sequência';
+
+  @override
+  String get moodToday => 'Como tu tá hoje?';
+
+  @override
+  String get moodChart => 'Humor (últimos 14 dias)';
+
+  @override
+  String get yearHeatmap => 'Teu ano';
+
+  @override
+  String relapsePattern(String weekday, int hour) {
+    return 'Recaídas acontecem mais $weekday por volta das ${hour}h';
+  }
+
+  @override
+  String get statsTitle => 'Teus números';
+
+  @override
+  String get quoteOfDay => 'Frase do dia';
+
+  @override
+  String get optionalDetails => 'Opcional: dinheiro, meta e teu motivo';
 }

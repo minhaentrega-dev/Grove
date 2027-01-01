@@ -15,6 +15,7 @@ import 'package:grove/widgets/animated_tree_widget.dart';
 import 'package:grove/widgets/check_in_edit_dialog.dart';
 import 'package:grove/widgets/color_picker_sheet.dart';
 import 'package:grove/widgets/habit_detail_widgets.dart';
+import 'package:grove/widgets/habit_extras.dart';
 import 'package:grove/widgets/monthly_calendar.dart';
 import 'package:grove/widgets/press_scale.dart';
 import 'package:grove/widgets/relapse_dialog.dart';
@@ -108,6 +109,7 @@ class _HabitDetailScreenState extends State<HabitDetailScreen> {
           SliverToBoxAdapter(
             child: _reveal(2, _calendarSection(habit, theme, l10n)),
           ),
+          SliverToBoxAdapter(child: _reveal(2, HabitExtras(habit: habit))),
           if (isCheckIn)
             SliverToBoxAdapter(
               child: _reveal(3, _freezeStreakSection(habit, theme, l10n)),
