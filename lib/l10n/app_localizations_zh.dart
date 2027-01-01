@@ -697,6 +697,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get daySingularCaps => '天';
+
+  @override
+  String get backupPasswordTitle => 'Backup password';
+
+  @override
+  String get backupEncryptedTitle => 'Encrypted backup';
+
+  @override
+  String get backupPasswordBody =>
+      'The backup contains names, relapses and notes. With a password, only whoever knows it can read the file. Without the password, there is no recovery.';
+
+  @override
+  String get backupEncryptedBody =>
+      'This backup is encrypted. Enter the password to restore it.';
+
+  @override
+  String get backupPasswordLabel => 'Password';
+
+  @override
+  String get backupPasswordHelper => 'At least 8 characters';
+
+  @override
+  String get backupNoPassword => 'No password';
+
+  @override
+  String get backupEncrypt => 'Encrypt';
+
+  @override
+  String get backupDecrypt => 'Decrypt';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1392,4 +1421,33 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get daySingularCaps => '天';
+
+  @override
+  String get backupPasswordTitle => 'Backup password';
+
+  @override
+  String get backupEncryptedTitle => 'Encrypted backup';
+
+  @override
+  String get backupPasswordBody =>
+      'The backup contains names, relapses and notes. With a password, only whoever knows it can read the file. Without the password, there is no recovery.';
+
+  @override
+  String get backupEncryptedBody =>
+      'This backup is encrypted. Enter the password to restore it.';
+
+  @override
+  String get backupPasswordLabel => 'Password';
+
+  @override
+  String get backupPasswordHelper => 'At least 8 characters';
+
+  @override
+  String get backupNoPassword => 'No password';
+
+  @override
+  String get backupEncrypt => 'Encrypt';
+
+  @override
+  String get backupDecrypt => 'Decrypt';
 }

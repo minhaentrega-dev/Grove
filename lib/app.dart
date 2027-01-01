@@ -198,6 +198,7 @@ class _BiometricGateState extends State<_BiometricGate>
 
   Future<void> _prompt() async {
     if (_attempting) return;
+    final reason = AppLocalizations.of(context).unlockGrove;
     // No device lock/biometrics: nothing to authenticate against.
     // Never lock the user out of their own data.
     if (!await GroveBiometrics.instance.isDeviceSupported) {
@@ -208,7 +209,7 @@ class _BiometricGateState extends State<_BiometricGate>
       _attempting = true;
       _userDismissed = false;
     });
-    final ok = await GroveBiometrics.instance.authenticate();
+    final ok = await GroveBiometrics.instance.authenticate(reason: reason);
     if (mounted) {
       setState(() {
         _unlocked = ok;

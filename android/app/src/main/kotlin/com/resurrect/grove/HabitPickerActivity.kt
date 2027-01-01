@@ -93,13 +93,15 @@ class HabitPickerActivity : Activity() {
             setPadding(dp(16), dp(24), dp(16), dp(16))
         }
 
-        val widgetTypeLabel = when (widgetType) {
-            TYPE_CALENDAR -> "Calendar Widget"
-            TYPE_CHECKIN  -> "Check-In Widget"
-            else          -> "Tree Widget"
-        }
+        val widgetTypeLabel = getString(
+            when (widgetType) {
+                TYPE_CALENDAR -> R.string.widget_type_calendar
+                TYPE_CHECKIN  -> R.string.widget_type_checkin
+                else          -> R.string.widget_type_tree
+            }
+        )
         root.addView(TextView(this).apply {
-            text = "Select a habit for your $widgetTypeLabel"
+            text = getString(R.string.picker_select_habit, widgetTypeLabel)
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             setTypeface(null, Typeface.BOLD)
@@ -107,11 +109,10 @@ class HabitPickerActivity : Activity() {
         })
 
         if (habits.isEmpty()) {
-            val emptyMsg: String = if (widgetType == TYPE_CHECKIN) {
-                "No check-in habits found.\nOpen Grove and create a habit with Check-In mode first."
-            } else {
-                "No habits found.\nCreate a habit in Grove first."
-            }
+            val emptyMsg: String = getString(
+                if (widgetType == TYPE_CHECKIN) R.string.picker_empty_checkin
+                else R.string.picker_empty
+            )
 
             root.addView(TextView(this).apply {
                 text = emptyMsg

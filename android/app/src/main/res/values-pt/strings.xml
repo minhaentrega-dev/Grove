@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Grove</string>
+  <string name="calendar_widget_description">Calendário mensal do Grove</string>
+  <string name="tree_widget_description">Árvore de hábito do Grove</string>
+  <string name="checkin_widget_description">Check-in rápido do Grove</string>
+  <string name="widget_tap_pick_habit">Toque para escolher um hábito</string>
+  <string name="widget_tap_pick">Toque para escolher</string>
+  <string name="widget_no_habit">Nenhum hábito</string>
+  <string name="widget_day">dia</string>
+  <string name="widget_days">dias</string>
+  <string name="widget_day_streak">dias de sequência</string>
+  <string name="stage_seed">Semente</string>
+  <string name="stage_sprout">Broto</string>
+  <string name="stage_sapling">Muda</string>
+  <string name="stage_young_tree">Árvore Jovem</string>
+  <string name="stage_grove_tree">Árvore do Bosque</string>
+  <string name="tagline_seed">Toda grande floresta começa aqui.</string>
+  <string name="tagline_sprout">Raízes se formando sob a superfície.</string>
+  <string name="tagline_sapling">Ficando mais forte a cada amanhecer.</string>
+  <string name="tagline_young_tree">Sua copa está tomando forma.</string>
+  <string name="tagline_grove_tree">Você se tornou a floresta.</string>
+  <string name="widget_month_placeholder">maio de 2026</string>
+  <string name="weekday_mon">S</string>
+  <string name="weekday_tue">T</string>
+  <string name="weekday_wed">Q</string>
+  <string name="weekday_thu">Q</string>
+  <string name="weekday_fri">S</string>
+  <string name="weekday_sat">S</string>
+  <string name="weekday_sun">D</string>
+  <string name="widget_type_calendar">Widget de Calendário</string>
+  <string name="widget_type_checkin">Widget de Check-In</string>
+  <string name="widget_type_tree">Widget da Árvore</string>
+  <string name="picker_select_habit">Selecione um hábito para o seu %1$s</string>
+  <string name="picker_empty_checkin">Nenhum hábito de check-in encontrado.\nAbra o Grove e crie um hábito no modo Check-In primeiro.</string>
+  <string name="picker_empty">Nenhum hábito encontrado.\nCrie um hábito no Grove primeiro.</string>
+</resources>

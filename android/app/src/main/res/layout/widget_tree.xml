@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
         android:gravity="center"
-        android:text="Tap to pick habit"
+        android:text="@string/widget_tap_pick_habit"
         android:textColor="#FF8AA88C"
         android:textSize="11sp"
         android:ellipsize="end"
@@ -52,7 +52,7 @@
         android:layout_height="wrap_content"
         android:layout_above="@id/tree_stage_label"
         android:layout_centerHorizontal="true"
-        android:text="days"
+        android:text="@string/widget_days"
         android:textColor="#FF8AA88C"
         android:textSize="10sp" />
 
@@ -63,7 +63,7 @@
         android:layout_height="wrap_content"
         android:layout_above="@id/tree_tagline"
         android:layout_centerHorizontal="true"
-        android:text="Seed"
+        android:text="@string/stage_seed"
         android:textColor="#FFE0EBE0"
         android:textSize="11sp"
         android:textStyle="bold"
@@ -76,7 +76,7 @@
         android:layout_height="wrap_content"
         android:layout_above="@id/tree_progress"
         android:gravity="center"
-        android:text="Every great forest starts here."
+        android:text="@string/tagline_seed"
         android:textColor="#FF4A5E4C"
         android:textSize="8sp"
         android:layout_marginTop="2dp"/>

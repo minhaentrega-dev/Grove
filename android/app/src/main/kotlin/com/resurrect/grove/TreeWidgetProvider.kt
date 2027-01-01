@@ -56,7 +56,8 @@ class TreeWidgetProvider : AppWidgetProvider() {
 
         val views = RemoteViews(ctx.packageName, R.layout.widget_tree)
 
-        val habitName    = habit?.optString("name", "No habit") ?: "Tap to pick habit"
+        val habitName    = habit?.optString("name", ctx.getString(R.string.widget_no_habit))
+                              ?: ctx.getString(R.string.widget_tap_pick_habit)
         val daysElapsed  = habit?.let { computeDays(it) } ?: 0
         val stage        = stageFromDays(daysElapsed)
         val isCheckIn    = (habit?.optInt("mode", 0) ?: 0) == 1
@@ -64,10 +65,15 @@ class TreeWidgetProvider : AppWidgetProvider() {
         views.setTextViewText(R.id.tree_habit_name,  habitName)
         views.setTextViewText(R.id.tree_days_count,  "$daysElapsed")
         views.setTextViewText(R.id.tree_days_label,
-                              if (isCheckIn) (if (daysElapsed == 1) "day streak" else "day streak")
-                                  else           (if (daysElapsed == 1) "day" else "days"))
-        views.setTextViewText(R.id.tree_stage_label, stageName(stage))
-        views.setTextViewText(R.id.tree_tagline,     stageTagline(stage))
+                              ctx.getString(
+                                  when {
+                                      isCheckIn -> R.string.widget_day_streak
+                                      daysElapsed == 1 -> R.string.widget_day
+                                      else -> R.string.widget_days
+                                  }
+                              ))
+        views.setTextViewText(R.id.tree_stage_label, stageName(ctx, stage))
+        views.setTextViewText(R.id.tree_tagline,     stageTagline(ctx, stage))
 
         val progress = (stageProgress(daysElapsed) * 100).toInt()
         views.setProgressBar(R.id.tree_progress, 100, progress, false)
@@ -156,16 +162,20 @@ class TreeWidgetProvider : AppWidgetProvider() {
     private fun stageFromDays(d: Int) = when {
         d <= 1  -> 0; d <= 7  -> 1; d <= 30 -> 2; d <= 90 -> 3; else -> 4 }
 
-        private fun stageName(s: Int) =
-            arrayOf("Seed", "Sprout", "Sapling", "Young Tree", "Grove Tree")[s]
-
-            private fun stageTagline(s: Int) = arrayOf(
-                "Every great forest starts here.",
-                "Roots are forming beneath the surface.",
-                "Growing stronger with every sunrise.",
-                "Your canopy is taking shape.",
-                "You have become the forest."
+        private fun stageName(ctx: Context, s: Int) = ctx.getString(
+            arrayOf(
+                R.string.stage_seed, R.string.stage_sprout, R.string.stage_sapling,
+                R.string.stage_young_tree, R.string.stage_grove_tree
             )[s]
+        )
+
+            private fun stageTagline(ctx: Context, s: Int) = ctx.getString(
+                arrayOf(
+                    R.string.tagline_seed, R.string.tagline_sprout,
+                    R.string.tagline_sapling, R.string.tagline_young_tree,
+                    R.string.tagline_grove_tree
+                )[s]
+            )
 
             private fun stageProgress(d: Int) = when {
                 d <= 1  -> d / 1.0f

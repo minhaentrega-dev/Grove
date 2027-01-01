@@ -79,7 +79,8 @@ class CalendarWidgetProvider : AppWidgetProvider() {
             .format(GregorianCalendar(year, month - 1, 1).time)
             views.setTextViewText(R.id.cal_month_label, monthName)
 
-            val habitName = habit?.optString("name", "—") ?: "Tap to pick habit"
+            val habitName = habit?.optString("name", "—")
+                ?: ctx.getString(R.string.widget_tap_pick_habit)
             views.setTextViewText(R.id.cal_habit_name, "🌿 $habitName  ›")
 
             val isCheckIn = (habit?.optInt("mode", 0) ?: 0) == 1

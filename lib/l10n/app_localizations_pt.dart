@@ -719,4 +719,33 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get daySingularCaps => 'DIA';
+
+  @override
+  String get backupPasswordTitle => 'Senha do backup';
+
+  @override
+  String get backupEncryptedTitle => 'Backup criptografado';
+
+  @override
+  String get backupPasswordBody =>
+      'O backup tem nomes, recaídas e notas. Com senha, só quem sabe a senha consegue ler o arquivo. Sem a senha, não há como recuperar.';
+
+  @override
+  String get backupEncryptedBody =>
+      'Este backup foi criptografado. Digite a senha para restaurar.';
+
+  @override
+  String get backupPasswordLabel => 'Senha';
+
+  @override
+  String get backupPasswordHelper => 'Mínimo de 8 caracteres';
+
+  @override
+  String get backupNoPassword => 'Sem senha';
+
+  @override
+  String get backupEncrypt => 'Criptografar';
+
+  @override
+  String get backupDecrypt => 'Descriptografar';
 }

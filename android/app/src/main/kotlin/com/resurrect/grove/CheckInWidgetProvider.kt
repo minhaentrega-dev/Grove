@@ -104,7 +104,7 @@ class CheckInWidgetProvider : AppWidgetProvider() {
         val isCheckIn = (habit?.optInt("mode", 0) ?: 0) == 1
 
         if (habit == null || !isCheckIn) {
-            views.setTextViewText(R.id.checkin_habit_name, "Tap to pick a habit")
+            views.setTextViewText(R.id.checkin_habit_name, ctx.getString(R.string.widget_tap_pick_habit))
             views.setTextViewText(R.id.checkin_streak, "—")
             views.setTextViewText(R.id.checkin_icon, "＋")
             views.setInt(R.id.checkin_icon, "setTextColor", 0x884E8B5F.toInt())

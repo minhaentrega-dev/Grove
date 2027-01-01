@@ -1416,6 +1416,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DAY'**
   String get daySingularCaps;
+
+  /// No description provided for @backupPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup password'**
+  String get backupPasswordTitle;
+
+  /// No description provided for @backupEncryptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted backup'**
+  String get backupEncryptedTitle;
+
+  /// No description provided for @backupPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup contains names, relapses and notes. With a password, only whoever knows it can read the file. Without the password, there is no recovery.'**
+  String get backupPasswordBody;
+
+  /// No description provided for @backupEncryptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is encrypted. Enter the password to restore it.'**
+  String get backupEncryptedBody;
+
+  /// No description provided for @backupPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get backupPasswordLabel;
+
+  /// No description provided for @backupPasswordHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get backupPasswordHelper;
+
+  /// No description provided for @backupNoPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'No password'**
+  String get backupNoPassword;
+
+  /// No description provided for @backupEncrypt.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt'**
+  String get backupEncrypt;
+
+  /// No description provided for @backupDecrypt.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrypt'**
+  String get backupDecrypt;
 }
 
 class _AppLocalizationsDelegate

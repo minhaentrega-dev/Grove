@@ -16,10 +16,8 @@ class GroveNotifications {
   final _plugin = FlutterLocalNotificationsPlugin();
 
   static const _channelId = 'grove_milestones';
-  static const _channelName = 'Tree Milestones';
   static const _prefsKey = 'grove_notified_milestones';
   static const _dailyChannelId = 'grove_daily_reminder';
-  static const _dailyChannelName = 'Daily Check-in Reminder';
   static const _dailyNotifId = 99999;
 
   int _notifId(String habitId) => habitId.hashCode.abs() % 100000;
@@ -99,12 +97,13 @@ class GroveNotifications {
 
   Future<void> _fireNotification(HabitTree habit) async {
     final (title, body) = await _copy(habit.name, habit.stage);
+    final l10n = await AppLocalizations.delegate.load(await _resolveLocale());
 
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         _channelId,
-        _channelName,
-        channelDescription: 'Celebrate your tree growth milestones',
+        l10n.milestoneNotifications,
+        channelDescription: l10n.milestoneNotificationsSubtitle,
         importance: Importance.high,
         priority: Priority.high,
         icon: '@drawable/ic_grove_notif',
@@ -188,11 +187,11 @@ class GroveNotifications {
         scheduled = scheduled.add(const Duration(days: 1));
       }
 
-      const details = NotificationDetails(
+      final details = NotificationDetails(
         android: AndroidNotificationDetails(
           _dailyChannelId,
-          _dailyChannelName,
-          channelDescription: 'Daily reminder to check in on your habits',
+          l10n.dailyReminderSetting,
+          channelDescription: l10n.dailyReminderSettingSubtitle,
           importance: Importance.high,
           priority: Priority.high,
           icon: '@drawable/ic_grove_notif',

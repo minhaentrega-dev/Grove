@@ -1185,11 +1185,11 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
   /// Asks for a backup password.
   /// Export mode: returns null = cancel, '' = export without password,
   /// otherwise the password. Import mode: null = cancel, else password.
-  /// TODO(l10n): strings hardcoded in PT for this fork.
   Future<String?> _askBackupPassword(
     BuildContext ctx, {
     required bool isExport,
   }) async {
+    final l10n = AppLocalizations.of(ctx);
     final controller = TextEditingController();
     final result = await showDialog<String>(
       context: ctx,
@@ -1201,19 +1201,14 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
                 isExport ? password.length >= 8 : password.isNotEmpty;
             return AlertDialog(
               title: Text(
-                isExport ? 'Senha do backup' : 'Backup criptografado',
+                isExport ? l10n.backupPasswordTitle : l10n.backupEncryptedTitle,
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isExport
-                        ? 'O backup tem nomes, recaídas e notas. '
-                            'Com senha, só quem sabe a senha consegue ler '
-                            'o arquivo. Sem a senha, não há como recuperar.'
-                        : 'Este backup foi criptografado. '
-                            'Digite a senha para restaurar.',
+                    isExport ? l10n.backupPasswordBody : l10n.backupEncryptedBody,
                   ),
                   const SizedBox(height: 16),
                   TextField(
@@ -1222,8 +1217,8 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
                     autofocus: true,
                     onChanged: (_) => setDialogState(() {}),
                     decoration: InputDecoration(
-                      labelText: 'Senha',
-                      helperText: isExport ? 'Mínimo de 8 caracteres' : null,
+                      labelText: l10n.backupPasswordLabel,
+                      helperText: isExport ? l10n.backupPasswordHelper : null,
                     ),
                   ),
                 ],
@@ -1231,18 +1226,18 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogCtx),
-                  child: const Text('Cancelar'),
+                  child: Text(l10n.cancel),
                 ),
                 if (isExport)
                   TextButton(
                     onPressed: () => Navigator.pop(dialogCtx, ''),
-                    child: const Text('Sem senha'),
+                    child: Text(l10n.backupNoPassword),
                   ),
                 FilledButton(
                   onPressed: canConfirm
                       ? () => Navigator.pop(dialogCtx, password)
                       : null,
-                  child: Text(isExport ? 'Criptografar' : 'Descriptografar'),
+                  child: Text(isExport ? l10n.backupEncrypt : l10n.backupDecrypt),
                 ),
               ],
             );
