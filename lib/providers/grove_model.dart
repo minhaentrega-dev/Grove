@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:grove/models/grove_models.dart';
 import 'package:grove/services/grove_notifications.dart';
+import 'package:grove/services/grove_storage_crypto.dart';
 import 'package:grove/services/widget_bridge.dart';
 
 class GroveModel extends ChangeNotifier with WidgetsBindingObserver {
@@ -15,10 +16,24 @@ class GroveModel extends ChangeNotifier with WidgetsBindingObserver {
   SharedPreferences? _prefs;
   static const _idsKey = 'grove_v2_ids';
 
+  /// True when a stored habit could not be decrypted/parsed. While set,
+  /// persisting is blocked so unreadable data is never overwritten.
+  bool _storageUnreadable = false;
+
+  /// True when legacy plaintext habits were loaded and still need to be
+  /// re-saved encrypted.
+  bool _hasLegacyPlaintext = false;
+
+  Future<void> _persistQueue = Future.value();
+
   Future<void> init() async {
     try {
       _prefs = await SharedPreferences.getInstance();
-      _load();
+      await _load();
+      if (_hasLegacyPlaintext) {
+        // One-time migration: re-save legacy plaintext habits encrypted.
+        await _persist(skipNotifications: true);
+      }
       await _syncFrozenDays();
       _scheduleMidnightSync();
       WidgetsBinding.instance.addObserver(this);
@@ -45,7 +60,7 @@ class GroveModel extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> _reloadFromPrefs() async {
     if (_prefs == null) return;
     await _prefs!.reload();
-    _load();
+    await _load();
     await _syncFrozenDays();
     _scheduleMidnightSync();
     await _checkMilestonesNow();
@@ -86,32 +101,57 @@ class GroveModel extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
-  void _load() {
+  Future<void> _load() async {
     if (_prefs == null) return;
     final ids = _prefs!.getStringList(_idsKey) ?? [];
-    _habits = ids
-        .map((id) {
-          final json = _prefs!.getString(id);
-          if (json == null) return null;
-          try {
-            return HabitTree.fromJson(json);
-          } catch (e) {
-            debugPrint('Failed to parse habit $id: $e');
-            return null;
-          }
-        })
-        .whereType<HabitTree>()
-        .toList();
+    final loaded = <HabitTree>[];
+    _storageUnreadable = false;
+    _hasLegacyPlaintext = false;
+    for (final id in ids) {
+      final stored = _prefs!.getString(id);
+      if (stored == null) continue;
+      if (!GroveStorageCrypto.isEncrypted(stored)) {
+        _hasLegacyPlaintext = true;
+      }
+      final json = await GroveStorageCrypto.decrypt(stored);
+      if (json == null) {
+        _storageUnreadable = true;
+        debugPrint('Failed to decrypt habit $id');
+        continue;
+      }
+      try {
+        loaded.add(HabitTree.fromJson(json));
+      } catch (e) {
+        _storageUnreadable = true;
+        debugPrint('Failed to parse habit $id: $e');
+      }
+    }
+    _habits = loaded;
     notifyListeners();
   }
 
-  Future<void> _persist({bool skipNotifications = false}) async {
+  Future<void> _persist({bool skipNotifications = false}) {
+    // Serialize persists so concurrent encrypt+write cycles cannot
+    // land out of order.
+    _persistQueue = _persistQueue.then(
+      (_) => _persistNow(skipNotifications: skipNotifications),
+    );
+    return _persistQueue;
+  }
+
+  Future<void> _persistNow({bool skipNotifications = false}) async {
     if (_prefs == null) return;
+    if (_storageUnreadable) {
+      debugPrint('Persist blocked: stored data unreadable');
+      return;
+    }
     try {
       await _prefs!.setStringList(_idsKey, _habits.map((h) => h.id).toList());
       for (final h in _habits) {
-        await _prefs!.setString(h.id, h.toJson());
+        final encrypted = await GroveStorageCrypto.encrypt(h.toJson());
+        await _prefs!.setString(h.id, encrypted);
       }
+      _hasLegacyPlaintext = false;
       if (!kIsWeb) {
         await GroveWidgetBridge.instance.renderAndUpdate(_habits);
       }
