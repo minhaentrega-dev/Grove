@@ -30,9 +30,14 @@ changes close the remaining local exposure paths:
    longer spoof widget broadcasts (e.g. toggle a check-in by guessing a
    widget id).
 
-Known remaining limitation: on-device storage is still plaintext
-SharedPreferences (the home-screen widgets read it directly from Kotlin).
-Encrypting it properly needs Android Keystore key management shared with
-the widget providers — deliberately not done in this pass to avoid
-breaking widgets/data. The biometric gate + FLAG_SECURE + no-backup
-mitigate the practical exposure.
+8. **Encrypted on-device storage** — each habit's JSON in
+   SharedPreferences is AES-256-GCM encrypted with a key in the Android
+   Keystore (`GroveCrypto.kt`, shared by Dart via method channel and by
+   the Kotlin widget providers). Legacy plaintext values migrate
+   automatically on first load; if a value cannot be decrypted, saving
+   is blocked so unreadable data is never overwritten. The key is not
+   bound to user authentication (widgets must decrypt while the app is
+   closed), so this protects data at rest — copied prefs files, forensic
+   images, leaked backups — not data from someone using the unlocked
+   phone. Web storage stays plaintext (no Keystore); use the Android app
+   for sensitive data.

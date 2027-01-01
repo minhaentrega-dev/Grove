@@ -14,6 +14,7 @@ import java.io.FileOutputStream
 class MainActivity : FlutterFragmentActivity() {
 
     private val CHANNEL = "com.grove.app/widgets"
+    private val CRYPTO_CHANNEL = "com.grove.app/crypto"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,6 +64,24 @@ class MainActivity : FlutterFragmentActivity() {
                 }
 
                 else -> result.notImplemented()
+            }
+        }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CRYPTO_CHANNEL)
+        .setMethodCallHandler { call, result ->
+            val text = call.argument<String>("text")
+            if (text == null) {
+                result.error("MISSING_ARG", "text is required", null)
+                return@setMethodCallHandler
+            }
+            try {
+                when (call.method) {
+                    "encrypt" -> result.success(GroveCrypto.encrypt(text))
+                    "decrypt" -> result.success(GroveCrypto.decrypt(text))
+                    else -> result.notImplemented()
+                }
+            } catch (e: Exception) {
+                result.error("CRYPTO_FAILED", e.message, null)
             }
         }
     }

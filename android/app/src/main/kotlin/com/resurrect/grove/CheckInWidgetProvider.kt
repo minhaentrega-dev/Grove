@@ -85,7 +85,9 @@ class CheckInWidgetProvider : AppWidgetProvider() {
                 }
 
                 habit.put("checkInDays", newArray)
-                flutterPrefs.edit().putString("flutter.$selId", habit.toString()).apply()
+                flutterPrefs.edit()
+                    .putString("flutter.$selId", GroveCrypto.encrypt(habit.toString()))
+                    .apply()
     }
 
     private fun updateWidget(ctx: Context, mgr: AppWidgetManager, widgetId: Int) {
@@ -243,7 +245,8 @@ class CheckInWidgetProvider : AppWidgetProvider() {
         }
 
         private fun loadHabit(prefs: android.content.SharedPreferences, id: String): JSONObject? {
-            val json = prefs.getString("flutter.$id", null) ?: return null
+            val stored = prefs.getString("flutter.$id", null) ?: return null
+            val json = GroveCrypto.decrypt(stored) ?: return null
             return try { JSONObject(json) } catch (_: Exception) { null }
         }
 }
