@@ -63,6 +63,33 @@ class MainActivity : FlutterFragmentActivity() {
                     result.success(null)
                 }
 
+                "startPanicLock" -> {
+                    // Pin the app to the screen: blocks Home, Recents,
+                    // notification shade and quick settings until the
+                    // timer ends. Without device-owner provisioning the
+                    // user can still unpin with the system gesture.
+                    try {
+                        window.addFlags(
+                            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                        )
+                        startLockTask()
+                        result.success(true)
+                    } catch (e: Exception) {
+                        result.success(false)
+                    }
+                }
+
+                "stopPanicLock" -> {
+                    try {
+                        stopLockTask()
+                    } catch (_: Exception) {
+                    }
+                    window.clearFlags(
+                        WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                    )
+                    result.success(null)
+                }
+
                 else -> result.notImplemented()
             }
         }

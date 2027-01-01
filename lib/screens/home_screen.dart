@@ -21,7 +21,9 @@ import 'package:grove/theme/motion.dart';
 import 'package:grove/theme/transitions.dart';
 import 'package:grove/widgets/accent_picker_sheet.dart';
 import 'package:grove/widgets/add_habit_sheet.dart';
+import 'package:grove/screens/panic_screen.dart';
 import 'package:grove/widgets/habit_card.dart';
+import 'package:grove/widgets/habit_extras.dart';
 import 'package:grove/widgets/onboarding_sheet.dart';
 import 'package:grove/widgets/press_scale.dart';
 import 'package:grove/widgets/reveal.dart';
@@ -121,10 +123,40 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
           ),
         ],
       ),
-      body: habits.isEmpty
-          ? _emptyState(theme, l10n)
-          : _buildLayoutEngine(habits, settings.layoutMode, theme),
-      floatingActionButton: _fab(context, theme, l10n),
+      body: Column(
+        children: [
+          SizedBox(height: MediaQuery.of(context).padding.top + 56),
+          const QuoteCard(),
+          Expanded(
+            child: habits.isEmpty
+                ? _emptyState(theme, l10n)
+                : _buildLayoutEngine(habits, settings.layoutMode, theme),
+          ),
+        ],
+      ),
+      floatingActionButton: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (habits.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: FloatingActionButton.extended(
+                heroTag: 'panic',
+                onPressed: () => _openPanic(context, habits),
+                backgroundColor: const Color(0xFFC0392B),
+                foregroundColor: Colors.white,
+                icon: const Icon(Icons.warning_amber_rounded),
+                label: Text(
+                  l10n.panicButton,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+          ],
+          _fab(context, theme, l10n),
+        ],
+      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
@@ -1474,6 +1506,48 @@ class _GroveHomeScreenState extends State<GroveHomeScreen> {
       ),
     ),
   );
+
+  void _openPanic(BuildContext context, List<HabitTree> habits) {
+    if (habits.length == 1) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => PanicScreen(habit: habits.first)),
+      );
+      return;
+    }
+    final theme = context.read<GroveSettings>().theme;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: theme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+            for (final habit in habits)
+              ListTile(
+                leading: Icon(Icons.forest_rounded, color: habit.color),
+                title: Text(
+                  habit.name,
+                  style: TextStyle(color: theme.textPrimary),
+                ),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => PanicScreen(habit: habit),
+                    ),
+                  );
+                },
+              ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _fab(BuildContext context, GroveTheme theme, AppLocalizations l10n) =>
       Padding(

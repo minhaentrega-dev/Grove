@@ -83,6 +83,25 @@ class HabitTree {
   final DateTime? freezeSyncedThrough;
   final bool excusedDaysCountTowardsStreak;
 
+  /// Money this habit used to cost per day (0 = not set).
+  final double dailyCost;
+
+  /// Personal goal in days (0 = not set).
+  final int goalDays;
+
+  /// Why the user is doing this; shown on the panic screen.
+  final String motivation;
+
+  /// Emergency contact shown on the panic screen.
+  final String emergencyName;
+  final String emergencyPhone;
+
+  /// Daily mood 1 (awful) .. 5 (great), keyed by normalized day.
+  final Map<DateTime, int> _moodByDay;
+  Map<DateTime, int> get moodByDay => _moodByDay;
+  int? moodFor(DateTime day) =>
+      _moodByDay[DateTime(day.year, day.month, day.day)];
+
   HabitTree({
     required this.id,
     required this.name,
@@ -99,7 +118,16 @@ class HabitTree {
     this.streakFrozen = false,
     this.freezeSyncedThrough,
     this.excusedDaysCountTowardsStreak = false,
-  }) : _relapses = relapses != null ? List<RelapseEvent>.of(relapses) : [],
+    this.dailyCost = 0,
+    this.goalDays = 0,
+    this.motivation = '',
+    this.emergencyName = '',
+    this.emergencyPhone = '',
+    Map<DateTime, int>? moodByDay,
+  }) : _moodByDay = moodByDay != null
+           ? Map<DateTime, int>.of(moodByDay)
+           : <DateTime, int>{},
+       _relapses = relapses != null ? List<RelapseEvent>.of(relapses) : [],
        _checkInDays = checkInDays != null
            ? Set<DateTime>.of(checkInDays)
            : <DateTime>{},
@@ -231,6 +259,46 @@ class HabitTree {
     return 1.0;
   }
 
+  /// Total money not spent: daily cost x clean days (current streak
+  /// for abstain, total check-ins for check-in mode).
+  double get moneySaved =>
+      dailyCost * (mode == HabitMode.abstain ? daysElapsed : _checkInDays.length);
+
+  double get goalProgress =>
+      goalDays <= 0 ? 0 : (daysElapsed / goalDays).clamp(0.0, 1.0);
+  bool get goalReached => goalDays > 0 && daysElapsed >= goalDays;
+
+  /// Share of tracked days without a relapse (abstain) or with a
+  /// check-in (check-in mode), 0..1.
+  double get cleanRatio {
+    final tracked = totalDays + 1;
+    if (tracked <= 0) return 1;
+    if (mode == HabitMode.checkIn) {
+      return (_checkInDays.length / tracked).clamp(0.0, 1.0);
+    }
+    return ((tracked - relapseDays.length) / tracked).clamp(0.0, 1.0);
+  }
+
+  /// Most common relapse weekday (1=Mon..7=Sun), null if no relapses.
+  int? get topRelapseWeekday {
+    if (_relapses.isEmpty) return null;
+    final counts = <int, int>{};
+    for (final r in _relapses) {
+      counts[r.timestamp.weekday] = (counts[r.timestamp.weekday] ?? 0) + 1;
+    }
+    return counts.entries.reduce((a, b) => b.value > a.value ? b : a).key;
+  }
+
+  /// Most common relapse hour (0..23), null if no relapses.
+  int? get topRelapseHour {
+    if (_relapses.isEmpty) return null;
+    final counts = <int, int>{};
+    for (final r in _relapses) {
+      counts[r.timestamp.hour] = (counts[r.timestamp.hour] ?? 0) + 1;
+    }
+    return counts.entries.reduce((a, b) => b.value > a.value ? b : a).key;
+  }
+
   Set<DateTime> get relapseDays => _relapses
       .map(
         (e) => DateTime(e.timestamp.year, e.timestamp.month, e.timestamp.day),
@@ -257,6 +325,14 @@ class HabitTree {
     'streakFrozen': streakFrozen,
     'freezeSyncedThrough': freezeSyncedThrough?.toIso8601String(),
     'excusedDaysCountTowardsStreak': excusedDaysCountTowardsStreak,
+    'dailyCost': dailyCost,
+    'goalDays': goalDays,
+    'motivation': motivation,
+    'emergencyName': emergencyName,
+    'emergencyPhone': emergencyPhone,
+    'moodByDay': _moodByDay.map(
+      (day, mood) => MapEntry(day.toIso8601String(), mood),
+    ),
   };
 
   String toJson() => jsonEncode(toMap());
@@ -292,6 +368,14 @@ class HabitTree {
         : null,
     excusedDaysCountTowardsStreak:
         m['excusedDaysCountTowardsStreak'] as bool? ?? false,
+    dailyCost: (m['dailyCost'] as num?)?.toDouble() ?? 0,
+    goalDays: m['goalDays'] as int? ?? 0,
+    motivation: m['motivation'] as String? ?? '',
+    emergencyName: m['emergencyName'] as String? ?? '',
+    emergencyPhone: m['emergencyPhone'] as String? ?? '',
+    moodByDay: (m['moodByDay'] as Map<String, dynamic>?)?.map(
+      (day, mood) => MapEntry(DateTime.parse(day), mood as int),
+    ),
   );
 
   factory HabitTree.fromJson(String s) =>
@@ -314,6 +398,12 @@ class HabitTree {
     DateTime? freezeSyncedThrough,
     bool clearFreezeSyncedThrough = false,
     bool? excusedDaysCountTowardsStreak,
+    double? dailyCost,
+    int? goalDays,
+    String? motivation,
+    String? emergencyName,
+    String? emergencyPhone,
+    Map<DateTime, int>? moodByDay,
   }) => HabitTree(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -334,5 +424,11 @@ class HabitTree {
         : (freezeSyncedThrough ?? this.freezeSyncedThrough),
     excusedDaysCountTowardsStreak:
         excusedDaysCountTowardsStreak ?? this.excusedDaysCountTowardsStreak,
+    dailyCost: dailyCost ?? this.dailyCost,
+    goalDays: goalDays ?? this.goalDays,
+    motivation: motivation ?? this.motivation,
+    emergencyName: emergencyName ?? this.emergencyName,
+    emergencyPhone: emergencyPhone ?? this.emergencyPhone,
+    moodByDay: moodByDay ?? Map<DateTime, int>.of(_moodByDay),
   );
 }

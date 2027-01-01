@@ -19,6 +19,9 @@ class AddHabitSheet extends StatefulWidget {
 class _AddHabitSheetState extends State<AddHabitSheet> {
   final _nameCtrl = TextEditingController();
   final _hexCtrl = TextEditingController();
+  final _costCtrl = TextEditingController();
+  final _goalCtrl = TextEditingController();
+  final _motivationCtrl = TextEditingController();
   Color _color = GroveTheme.treePalette[6];
   bool _validHex = true;
   HabitMode _mode = HabitMode.abstain;
@@ -33,6 +36,9 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
   void dispose() {
     _nameCtrl.dispose();
     _hexCtrl.dispose();
+    _costCtrl.dispose();
+    _goalCtrl.dispose();
+    _motivationCtrl.dispose();
     super.dispose();
   }
 
@@ -353,6 +359,54 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
               ],
             ),
             const SizedBox(height: 24),
+            Text(
+              l10n.optionalDetails,
+              style: TextStyle(
+                fontSize: 11,
+                color: theme.textSecondary,
+                letterSpacing: 1.0,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _costCtrl,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    style: TextStyle(color: theme.textPrimary),
+                    decoration: InputDecoration(
+                      labelText: l10n.dailyCost,
+                      hintText: l10n.dailyCostHint,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TextField(
+                    controller: _goalCtrl,
+                    keyboardType: TextInputType.number,
+                    style: TextStyle(color: theme.textPrimary),
+                    decoration: InputDecoration(
+                      labelText: l10n.goalDays,
+                      hintText: l10n.goalDaysHint,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _motivationCtrl,
+              maxLines: 2,
+              style: TextStyle(color: theme.textPrimary),
+              decoration: InputDecoration(
+                labelText: l10n.motivation,
+                hintText: l10n.motivationHint,
+              ),
+            ),
+            const SizedBox(height: 24),
             FilledButton.icon(
               onPressed: () => _plant(l10n),
               icon: const Icon(Icons.forest_rounded, size: 18),
@@ -409,7 +463,15 @@ class _AddHabitSheetState extends State<AddHabitSheet> {
       ).showSnackBar(SnackBar(content: Text(l10n.giveHabitName)));
       return;
     }
-    context.read<GroveModel>().addHabit(name: name, color: _color, mode: _mode);
+    context.read<GroveModel>().addHabit(
+          name: name,
+          color: _color,
+          mode: _mode,
+          dailyCost:
+              double.tryParse(_costCtrl.text.trim().replaceAll(',', '.')) ?? 0,
+          goalDays: int.tryParse(_goalCtrl.text.trim()) ?? 0,
+          motivation: _motivationCtrl.text.trim(),
+        );
     HapticFeedback.lightImpact();
     Navigator.pop(context);
   }
